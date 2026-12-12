@@ -1,5 +1,11 @@
 # Общие правила (все модули)
 
+## Язык
+
+Всё, что видит владелец, — только на русском: итоговое сообщение в чате (в том числе у облачных
+запусков по расписанию), push-уведомления, отчёты, журналы, `NEXT.md`, сообщения коммитов.
+Английский — только в коде и технических идентификаторах.
+
 ## Синхронизация
 
 Проект синхронизируется между компьютерами через GitHub (`asilios/seo-agents`, основная ветка — `master`).
@@ -72,5 +78,8 @@ clients/<client>/
 - `crawl.py` — обход сайта: `python core/scripts/crawl.py <url> --max-pages 500 --out <файл.json>`
 - `gsc.py` — Google Search Console: `python core/scripts/gsc.py --site <gsc_site> --days 28 --out <файл.csv>`,
   сравнение: `--compare <prev.csv> <curr.csv>`. Ключ — `GSC_CREDENTIALS` в `.env` (путь от корня репозитория).
+
+- `fetch_google_data.py` — GSC + PageSpeed по всем клиентам за раз (без ключа шаг пропускается). Его же запускает
+  GitHub Actions `seo-google-data.yml` с секретами `GSC_KEY_JSON` и `PSI_API_KEY` — так данные попадают в облачный цикл.
 
 Скрипты запускаются из корня репозитория.
