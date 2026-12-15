@@ -35,9 +35,9 @@ date,query,position,url,is_brand
 2026-11-07,pla plastik narxi toshkent,,,0
 2026-11-07,textured pei plate bambu lab ташкент,4,/ru/product/textured-plate,0
 2026-11-07,forma-3d.uz,2,/ru/contacts,1
-2026-11-07,хотэнд bambu lab ташкент (новый),18,/ru/catalog/parts,0
-2026-11-07,bambu lab hotend toshkent (новый),2,,0
-2026-11-07,сопло для 3d принтера bambu lab ташкент (новый),15,/ru,0
+2026-11-07,хотэнд bambu lab ташкент,18,/ru/catalog/parts,0
+2026-11-07,bambu lab hotend toshkent,2,,0
+2026-11-07,сопло для 3d принтера bambu lab ташкент,15,/ru,0
 2026-11-08,филамент bambu lab ташкент,17,/ru,0
 2026-11-08,пластик для 3d принтера ташкент,,,0
 2026-11-08,хотэнд bambu lab a1 купить ташкент,16,/ru/catalog/parts,0
@@ -53,8 +53,8 @@ date,query,position,url,is_brand
 2026-11-08,хотэнд bambu lab ташкент,18,/ru/catalog/parts,0
 2026-11-08,bambu lab hotend toshkent,2,/uz/product/hotend-a1-02,0
 2026-11-08,сопло для 3d принтера bambu lab ташкент,15,/ru,0
-2026-11-08,abs пластик ташкент (новый),,,0
-2026-11-08,tpu пластик ташкент (новый),,,0
+2026-11-08,abs пластик ташкент,,,0
+2026-11-08,tpu пластик ташкент,,,0
 2026-11-09,филамент bambu lab ташкент,19,/ru,0
 2026-11-09,пластик для 3d принтера ташкент,,,0
 2026-11-09,хотэнд bambu lab a1 купить ташкент,19,/ru/catalog/parts,0
@@ -123,23 +123,6 @@ date,query,position,url,is_brand
 2026-11-12,сопло для 3d принтера bambu lab ташкент,,,0
 2026-11-12,abs пластик ташкент,,,0
 2026-11-12,tpu пластик ташкент,,,0
-2026-11-13,филамент bambu lab ташкент,,,0
-2026-11-13,пластик для 3d принтера ташкент,,,0
-2026-11-13,хотэнд bambu lab a1 купить ташкент,14,/ru/catalog/hotends,0
-2026-11-13,bambu lab filament toshkent,,,0
-2026-11-13,pla пластик купить ташкент,,,0
-2026-11-13,petg пластик ташкент,,,0
-2026-11-13,запчасти bambu lab ташкент,,,0
-2026-11-13,сопло bambu lab 0.4 купить,,,0
-2026-11-13,bambu lab ehtiyot qismlar toshkent,,,0
-2026-11-13,pla plastik narxi toshkent,,,0
-2026-11-13,textured pei plate bambu lab ташкент,,,0
-2026-11-13,forma-3d.uz,,,1
-2026-11-13,хотэнд bambu lab ташкент,,,0
-2026-11-13,bambu lab hotend toshkent,,,0
-2026-11-13,сопло для 3d принтера bambu lab ташкент,,,0
-2026-11-13,abs пластик ташкент,,,0
-2026-11-13,tpu пластик ташкент,,,0
 2026-11-14,филамент bambu lab ташкент,19,/ru/catalog,0
 2026-11-14,пластик для 3d принтера ташкент,,,0
 2026-11-14,хотэнд bambu lab a1 купить ташкент,21,/ru,0
@@ -192,15 +175,9 @@ date,query,position,url,is_brand
 2026-11-17,textured pei plate bambu lab ташкент,8,/uz/product/textured-plate,0
 2026-11-17,хотэнд bambu lab ташкент,19,/ru/catalog/hotends,0
 2026-11-17,сопло для 3d принтера bambu lab ташкент,,,0
-2026-11-17,карбоновый пластик для 3d принтера ташкент (новый),,,0
-2026-11-17,поликарбонат пластик для 3d принтера ташкент (новый),,,0
-2026-11-17,pla-cf пластик bambu lab ташкент (новый),19,/ru/product/pla-cf-black-spool,0
-2026-11-20,запчасти bambu lab ташкент,,,0
-2026-11-20,филамент bambu lab ташкент,,,0
-2026-11-20,пластик для 3d принтера ташкент,,,0
-2026-11-20,хотэнд bambu lab a1 купить ташкент,,,0
-2026-11-20,bambu lab filament toshkent,10,/uz/catalog,0
-2026-11-20,pla пластик купить ташкент,,,0
+2026-11-17,карбоновый пластик для 3d принтера ташкент,,,0
+2026-11-17,поликарбонат пластик для 3d принтера ташкент,,,0
+2026-11-17,pla-cf пластик bambu lab ташкент,19,/ru/product/pla-cf-black-spool,0
 2026-11-21,запчасти bambu lab ташкент,2,/ru,0
 2026-11-21,филамент bambu lab ташкент,,,0
 2026-11-21,пластик для 3d принтера ташкент,,,0
