@@ -40,7 +40,7 @@ export function parsePositions(csv: string | null): PosRow[] {
 }
 
 export type QueryTrend = {
-  query: string; lang: "ru" | "uz"; isBrand: boolean;
+  query: string; lang: string; isBrand: boolean;
   series: (number | null)[]; // по общим датам; null — нет в топ-30 или запрос в тот день не замерялся
   measured: boolean[];       // был ли запрос замерен в этот день
   latest: number | null; previous: number | null;
@@ -84,7 +84,7 @@ export function summarizePositions(rows: PosRow[]): PositionsSummary | null {
     }
     const withUrl = [...rows].reverse().find((r) => r.query === q && r.position !== null);
     return {
-      query: q, lang: /[а-яё]/i.test(q) ? "ru" : "uz", isBrand: rows.some((r) => r.query === q && r.isBrand),
+      query: q, lang: /[а-яё]/i.test(q) ? "ru" : /[\u4e00-\u9fff]/.test(q) ? "zh" : /[ğışçöü]/i.test(q) ? "tr" : /\b(toshkent|narxi|qismlar|ehtiyot|uchun)\b/i.test(q) ? "uz" : "en", isBrand: rows.some((r) => r.query === q && r.isBrand),
       series, measured, latest, previous, change, delta, url: cur?.position !== null && cur ? cur.url : withUrl?.url ?? "",
     };
   });
