@@ -235,3 +235,71 @@ export function overall(list: Indicator[]): Light {
   if (!have.length) return "grey";
   return have.reduce<Light>((acc, i) => worse(acc, i.light), "green");
 }
+
+// ── Search Console по неделям ────────────────────────────
+// Каждый файл gsc-YYYY-MM-DD.csv — 28 дней по парам «запрос × страница». Google раскрывает не все запросы,
+// поэтому суммы — нижняя оценка, но между файлами сравнимы.
+export type GscWeek = {
+  date: string; periodStart: string; periodEnd: string;
+  clicks: number; impressions: number; ctr: number | null; position: number | null;
+  queries: number; brandImpr: number; nonBrandImpr: number; nonBrandClicks: number;
+};
+export type GscQuery = { query: string; clicks: number; impressions: number; position: number; page: string; isBrand: boolean };
+const BRAND_RE = /forma|форма/i;
+
+export function summarizeGscWeek(csv: string, date: string): GscWeek {
+  const rows = parseCsv(csv);
+  const clicks = rows.reduce((a, r) => a + Number(r.clicks || 0), 0);
+  const impressions = rows.reduce((a, r) => a + Number(r.impressions || 0), 0);
+  const posW = rows.reduce((a, r) => a + Number(r.position || 0) * Number(r.impressions || 0), 0);
+  const brand = rows.filter((r) => BRAND_RE.test(r.query || ""));
+  const nonBrand = rows.filter((r) => !BRAND_RE.test(r.query || ""));
+  return {
+    date, periodStart: rows[0]?.period_start ?? "", periodEnd: rows[0]?.period_end ?? "",
+    clicks, impressions,
+    ctr: impressions ? clicks / impressions : null,
+    position: impressions ? Math.round((posW / impressions) * 10) / 10 : null,
+    queries: new Set(rows.map((r) => r.query)).size,
+    brandImpr: brand.reduce((a, r) => a + Number(r.impressions || 0), 0),
+    nonBrandImpr: nonBrand.reduce((a, r) => a + Number(r.impressions || 0), 0),
+    nonBrandClicks: nonBrand.reduce((a, r) => a + Number(r.clicks || 0), 0),
+  };
+}
+
+export function gscQueries(csv: string | null, limit = 20): GscQuery[] {
+  if (!csv) return [];
+  const by = new Map<string, { clicks: number; impressions: number; posW: number; page: string; best: number }>();
+  for (const r of parseCsv(csv)) {
+    const q = r.query; if (!q) continue;
+    const imp = Number(r.impressions || 0);
+    const x = by.get(q) ?? { clicks: 0, impressions: 0, posW: 0, page: "", best: -1 };
+    x.clicks += Number(r.clicks || 0); x.impressions += imp; x.posW += Number(r.position || 0) * imp;
+    if (imp > x.best) { x.best = imp; x.page = (r.page || "").replace(/^https?:\/\/[^/]+/, "") || "/"; }
+    by.set(q, x);
+  }
+  return [...by.entries()]
+    .map(([query, x]) => ({
+      query, clicks: x.clicks, impressions: x.impressions, page: x.page, isBrand: BRAND_RE.test(query),
+      position: x.impressions ? Math.round((x.posW / x.impressions) * 10) / 10 : 0,
+    }))
+    .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks || a.position - b.position)
+    .slice(0, limit);
+}
+
+// ── Конкуренты в выдаче ──────────────────────────────────
+export type CompetitorRow = { domain: string; top10: number; top20: number; prevTop10: number | null; queries: number };
+export function parseCompetitors(csv: string | null, own: string): { date: string; prevDate: string | null; rows: CompetitorRow[] } | null {
+  if (!csv) return null;
+  const rows = parseCsv(csv).filter((r) => r.date && r.domain);
+  if (!rows.length) return null;
+  const dates = [...new Set(rows.map((r) => r.date))].sort();
+  const date = dates[dates.length - 1];
+  const prevDate = dates.length > 1 ? dates[dates.length - 2] : null;
+  const prev = new Map(rows.filter((r) => r.date === prevDate).map((r) => [r.domain, Number(r.top10)]));
+  return {
+    date, prevDate,
+    rows: rows.filter((r) => r.date === date)
+      .map((r) => ({ domain: r.domain, top10: Number(r.top10), top20: Number(r.top20), queries: Number(r.queries || 0), prevTop10: prev.has(r.domain) ? prev.get(r.domain)! : null }))
+      .sort((a, b) => b.top10 - a.top10 || b.top20 - a.top20 || (a.domain === own ? -1 : 0)),
+  };
+}

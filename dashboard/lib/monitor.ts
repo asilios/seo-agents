@@ -5,6 +5,7 @@ import {
   agentStats, dailyCounts, parseLog, recent, type AgentStats, type LogEntry,
 } from "./activity";
 import {
+  gscQueries, parseCompetitors, summarizeGscWeek, type CompetitorRow, type GscQuery, type GscWeek,
   auditIndicator, geoIndicator, gscIndicator, indexIndicator, overall, parseGsc, parseInspect, parsePositions,
   parsePsi, positionsIndicator, releasesIndicator, speedIndicator, summarizePositions, tasksIndicator,
   type ChangesInfo, type Indicator, type Issue, type Light, type PositionsSummary,
@@ -26,6 +27,9 @@ export type ClientMonitor = {
   name: string; title: string; domain: string;
   overall: Light; indicators: Indicator[];
   positions: PositionsSummary | null;
+  gscWeeks: GscWeek[];
+  gscTop: GscQuery[];
+  competitors: { date: string; prevDate: string | null; rows: CompetitorRow[] } | null;
   issues: IssueFull[];
   changes: ChangesInfo;
   recentApplied: { id: string; date: string }[];
@@ -73,6 +77,15 @@ async function loadOne(src: RepoSource, view: ClientView, now: Date): Promise<Cl
     loadClientLogs(src, c),
   ]);
   const gscFile = latestBy(dataNames, /^gsc-(\d{4}-\d{2}-\d{2})\.csv$/);
+  const gscAll = dataNames.map((n) => /^gsc-(\d{4}-\d{2}-\d{2})\.csv$/.exec(n)).filter((m): m is RegExpExecArray => !!m)
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  const [gscTexts, compCsv] = await Promise.all([
+    Promise.all(gscAll.map((m) => src.read(`clients/${c}/seo/data/${m[0]}`))),
+    src.read(`clients/${c}/seo/data/competitors.csv`),
+  ]);
+  const gscWeeks = gscAll
+    .map((m, i) => (gscTexts[i] ? summarizeGscWeek(gscTexts[i]!, m[1]) : null))
+    .filter((w): w is GscWeek => !!w && w.impressions > 0);
   const inspFile = latestBy(dataNames, /^gsc-inspect-(\d{4}-\d{2}-\d{2})\.json$/);
   const psiFile = latestBy(dataNames, /^psi-(\d{4}-\d{2}-\d{2})\.json$/);
   const auditFile = latestBy(auditNames, /^(\d{4}-\d{2}-\d{2})\.md$/);
@@ -113,6 +126,7 @@ async function loadOne(src: RepoSource, view: ClientView, now: Date): Promise<Cl
   return {
     name: c, title: view.title, domain: view.domain,
     overall: overall(indicators), indicators, positions,
+    gscWeeks, gscTop: gscQueries(gscText), competitors: parseCompetitors(compCsv, view.domain.replace(/^https?:\/\//, "").replace(/\/$/, "")),
     issues: issues ?? [], changes: changes.changes, recentApplied: changes.recentApplied, log, view,
   };
 }

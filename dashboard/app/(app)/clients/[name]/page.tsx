@@ -83,6 +83,132 @@ export default async function ClientPage({ params }: { params: Promise<{ name: s
         </>
       )}
 
+      <h2 className="mb-1 mt-6 font-medium">Search Console: показы, клики, CTR, средняя позиция</h2>
+      <p className="mb-3 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+        Данные самого Google за 28 дней на дату выгрузки (выгрузки еженедельные, окна перекрываются). Считаются только запросы,
+        которые Google раскрывает, поэтому суммы — нижняя оценка. Средняя позиция — взвешенная по показам.
+      </p>
+      {!c.gscWeeks.length ? (
+        <Card><p className="text-sm">Выгрузок Search Console пока нет.</p></Card>
+      ) : (
+        <>
+          <Card className="mb-3">
+            <h3 className="mb-2 text-sm font-medium">Показы и клики по выгрузкам</h3>
+            <div className="flex items-end gap-5 overflow-x-auto pb-1">
+              {c.gscWeeks.map((w) => {
+                const max = Math.max(1, ...c.gscWeeks.map((x) => x.impressions));
+                return (
+                  <div key={w.date} className="flex min-w-16 flex-col items-center gap-1">
+                    <div className="flex h-28 items-end gap-1">
+                      {[{ v: w.impressions, cls: "bg-sky-400 dark:bg-sky-600" }, { v: w.clicks, cls: "bg-emerald-500" }].map((b, i) => (
+                        <div key={i} className="flex h-full w-6 flex-col items-center justify-end">
+                          <span className="mb-0.5 text-[10px] leading-none text-stone-600 dark:text-stone-400">{b.v}</span>
+                          <div className={`w-full rounded-t ${b.cls}`} style={{ height: `${Math.max(2, (b.v / max) * 80)}%` }} />
+                        </div>
+                      ))}
+                    </div>
+                    <span className="text-[11px] text-stone-500">{w.date.slice(5)}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-2 flex gap-4 text-xs text-stone-500">
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-sky-400" />показы</span>
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-emerald-500" />клики</span>
+            </p>
+          </Card>
+          <Card className="mb-3 overflow-x-auto p-0">
+            <table className="w-full min-w-[40rem] text-sm">
+              <thead>
+                <tr className="border-b border-stone-200 text-left text-xs text-stone-500 dark:border-stone-800">
+                  <th className="px-3 py-2 font-medium">Выгрузка</th>
+                  <th className="px-3 py-2 font-medium">Период</th>
+                  <th className="px-3 py-2 font-medium">Показы</th>
+                  <th className="px-3 py-2 font-medium">Клики</th>
+                  <th className="px-3 py-2 font-medium">CTR</th>
+                  <th className="px-3 py-2 font-medium">Ср. позиция</th>
+                  <th className="px-3 py-2 font-medium">Запросов</th>
+                  <th className="px-3 py-2 font-medium">Показы: бренд / не бренд</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+                {c.gscWeeks.map((w) => (
+                  <tr key={w.date}>
+                    <td className="whitespace-nowrap px-3 py-2">{w.date}</td>
+                    <td className="whitespace-nowrap px-3 py-2 text-xs text-stone-500">{w.periodStart.slice(5)} – {w.periodEnd.slice(5)}</td>
+                    <td className="px-3 py-2 font-medium">{w.impressions}</td>
+                    <td className="px-3 py-2 font-medium">{w.clicks}</td>
+                    <td className="px-3 py-2">{w.ctr === null ? "—" : `${(w.ctr * 100).toFixed(1)}%`}</td>
+                    <td className="px-3 py-2">{w.position ?? "—"}</td>
+                    <td className="px-3 py-2">{w.queries}</td>
+                    <td className="px-3 py-2">{w.brandImpr} / {w.nonBrandImpr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+          <Card className="overflow-x-auto p-0">
+            <h3 className="px-3 pt-3 text-sm font-medium">Запросы из последней выгрузки ({c.gscWeeks[c.gscWeeks.length - 1].date}), по показам</h3>
+            <table className="w-full min-w-[34rem] text-sm">
+              <thead>
+                <tr className="border-b border-stone-200 text-left text-xs text-stone-500 dark:border-stone-800">
+                  <th className="px-3 py-2 font-medium">Запрос</th>
+                  <th className="px-3 py-2 font-medium">Показы</th>
+                  <th className="px-3 py-2 font-medium">Клики</th>
+                  <th className="px-3 py-2 font-medium">Ср. позиция</th>
+                  <th className="px-3 py-2 font-medium">Страница</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+                {c.gscTop.map((q) => (
+                  <tr key={q.query}>
+                    <td className="px-3 py-2">{q.query} {q.isBrand && <Pill tone="blue">бренд</Pill>}</td>
+                    <td className="px-3 py-2">{q.impressions}</td>
+                    <td className="px-3 py-2">{q.clicks}</td>
+                    <td className="px-3 py-2">{q.position}</td>
+                    <td className="max-w-48 truncate px-3 py-2 text-xs text-stone-500">{q.page}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </>
+      )}
+
+      <h2 className="mb-1 mt-6 font-medium">Кто в топе Google</h2>
+      <p className="mb-3 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+        По скольким из отслеживаемых запросов домен на первой странице (топ-10) и в топ-20. Наш сайт выделен.
+      </p>
+      {!c.competitors ? (
+        <Card><p className="text-sm">Данных о конкурентах пока нет.</p></Card>
+      ) : (
+        <Card>
+          <p className="mb-2 text-xs text-stone-500">срез {c.competitors.date}{c.competitors.prevDate ? ` · сравнение с ${c.competitors.prevDate}` : ""}</p>
+          <ul className="space-y-1.5">
+            {c.competitors.rows.map((r) => {
+              const own = c.domain.includes(r.domain);
+              const max = Math.max(1, r.queries || 14);
+              const d = r.prevTop10 === null ? null : r.top10 - r.prevTop10;
+              return (
+                <li key={r.domain} className="flex items-center gap-2 text-sm">
+                  <span className={`w-36 shrink-0 truncate ${own ? "font-semibold text-emerald-700 dark:text-emerald-400" : ""}`}>{r.domain}</span>
+                  <span className="relative h-4 flex-1 rounded bg-stone-100 dark:bg-stone-800">
+                    <span className="absolute inset-y-0 left-0 rounded bg-sky-200 dark:bg-sky-900" style={{ width: `${(r.top20 / max) * 100}%` }} />
+                    <span className={`absolute inset-y-0 left-0 rounded ${own ? "bg-emerald-500" : "bg-sky-500"}`} style={{ width: `${(r.top10 / max) * 100}%` }} />
+                  </span>
+                  <span className="w-40 shrink-0 whitespace-nowrap text-right text-xs text-stone-600 dark:text-stone-400">
+                    топ-10: {r.top10} · топ-20: {r.top20}
+                  </span>
+                  <span className="w-10 shrink-0 text-right text-xs">
+                    {d === null ? <span className="text-stone-400">нов.</span> : d > 0 ? <span className="text-emerald-600">+{d}</span> : d < 0 ? <span className="text-red-600">{d}</span> : <span className="text-stone-400">0</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
+
       <h2 className="mb-2 mt-6 font-medium">{tx.issues}</h2>
       <Card>
         {openIssues.length ? (
