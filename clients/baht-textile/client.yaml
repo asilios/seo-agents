@@ -1,0 +1,58 @@
+# Карточка клиента. Рабочие правила и история проекта — в репозитории kemalshen/baht-textile-seo
+# (CLAUDE.md, facts.md, seo/log.md). Здесь — профиль для системы и отслеживание показателей.
+
+name: "Baht Textile"
+domain: "https://baht-textile.uz/"
+cms: "tilda"                 # проект Tilda 7871901; правки только вручную через редактор Tilda
+publishing: "manual"         # НЕ действует автопубликация из правила 1 core/CLAUDE.md:
+                             # правки — черновиком в Tilda, публикация только после «ок» владельца
+region: "Navoi, Uzbekistan"  # экспорт: СНГ, Китай, Турция, Европа
+languages: [ru, en, tr, zh, ar, fa]
+report_language: ru
+
+services:
+  - "100% хлопковая пряжа гребенная компактная Com4®, Ne 24–50"
+  - "гребенная кольцевая пряжа, Ne 20–40"
+  - "пневмопрядение Open End, Ne 20–36"
+
+key_urls:
+  - "https://baht-textile.uz/main/en"
+  - "https://baht-textile.uz/"
+  - "https://baht-textile.uz/products/en"
+  - "https://baht-textile.uz/cotton-yarn-uzbekistan"
+  - "https://baht-textile.uz/cotton-yarn-faq"
+  - "https://baht-textile.uz/hlopkovaya-pryazha-voprosy"
+
+competitors:
+  - "https://global-textile.com/"
+  - "https://uzyarn.uz/"
+  - "https://hajtex.com/"
+  - "https://asakatextile.uz/"
+  - "https://attex.uz/"
+
+gsc_site: ""                 # включить "https://baht-textile.uz/" после того, как владелец добавит сервисный аккаунт в Search Console (иначе выгрузка в Actions упадёт)
+yandex_webmaster: false
+
+brand_tone: "деловой, коротко и по фактам, для закупщиков фабрик"
+usp:
+  - "120 т пряжи в сутки"
+  - "25 000 га собственных полей и свои джины (хлопок также докупается)"
+  - "оборудование Rieter, Trützschler, Muratec, Uster Jossi; своя лаборатория"
+  - "ЕС: GSP+, экспортёр в REX"
+  - "котировка FCA в течение дня"
+prices_public: false
+forbidden_claims:
+  - "цены, имена клиентов, объёмы сделок, результаты лабораторных испытаний"
+  - "сертификаты и аудиты (USTERIZED — только по решению владельца)"
+  - "прослеживаемость / «весь хлопок с наших полей»"
+  - "смеси, private label, образцы, кардная пряжа"
+  - "телефон на сайте"
+
+contacts:
+  email: "sales@bahtextile.uz"
+  telegram: "@kemalsen"
+  wechat: "KemalBahtTextile"
+  address: "Uzbekistan, Navoi, Sputnik 3"
+
+content_per_month: 1
+started: "2026-11-16"
