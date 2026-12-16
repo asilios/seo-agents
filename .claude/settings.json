@@ -8,14 +8,6 @@
       "WebSearch",
       "Write(clients/**)",
       "Edit(clients/**)",
-      "Write(core/**)",
-      "Edit(core/**)",
-      "Write(modules/**)",
-      "Edit(modules/**)",
-      "Write(.claude/agents/**)",
-      "Edit(.claude/agents/**)",
-      "Write(.claude/commands/**)",
-      "Edit(.claude/commands/**)",
       "Write(docs/**)",
       "Edit(docs/**)",
       "Bash(python core/scripts/crawl.py:*)",
@@ -29,8 +21,18 @@
       "Bash(curl:*)",
       "Bash(wget:*)",
       "Bash(rm:*)",
-      "Write(.claude/settings.json)",
-      "Edit(.claude/settings.json)"
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Write(core/**)",
+      "Edit(core/**)",
+      "Write(modules/**)",
+      "Edit(modules/**)",
+      "Write(.claude/**)",
+      "Edit(.claude/**)",
+      "Write(CLAUDE.md)",
+      "Edit(CLAUDE.md)",
+      "Write(.github/**)",
+      "Edit(.github/**)"
     ]
   }
 }

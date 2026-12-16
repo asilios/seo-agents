@@ -17,3 +17,11 @@ clients/*/social/media/
 # модуль GEO: сырые ответы ИИ и производная база
 clients/*/geo/runs/
 clients/*/geo/geo.db
+
+# любые ключи и токены, где бы они ни лежали
+*-key.json
+*_key.json
+*credentials*.json
+*service-account*.json
+*.pem
+*token*.txt
