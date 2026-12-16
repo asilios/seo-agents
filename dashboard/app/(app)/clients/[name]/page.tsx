@@ -200,7 +200,7 @@ export default async function ClientPage({ params }: { params: Promise<{ name: s
                     топ-10: {r.top10} · топ-20: {r.top20}
                   </span>
                   <span className="w-10 shrink-0 text-right text-xs">
-                    {d === null ? <span className="text-stone-400">нов.</span> : d > 0 ? <span className="text-emerald-600">+{d}</span> : d < 0 ? <span className="text-red-600">{d}</span> : <span className="text-stone-400">0</span>}
+                    {d === null ? (c.competitors!.prevDate ? <span className="text-stone-400">нов.</span> : null) : d > 0 ? <span className="text-emerald-600">+{d}</span> : d < 0 ? <span className="text-red-600">{d}</span> : <span className="text-stone-400">0</span>}
                   </span>
                 </li>
               );
