@@ -48,9 +48,11 @@ export async function requireSession(): Promise<Session> {
   return s;
 }
 
-export async function setSession(login: string, token: string): Promise<void> {
-  (await cookies()).set(COOKIE, seal({ login, token, exp: Date.now() + MAX_AGE_S * 1000 }), {
-    httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: MAX_AGE_S,
+/** expiresIn — срок токена GitHub в секундах, если он ограничен: сессия не должна жить дольше токена. */
+export async function setSession(login: string, token: string, expiresIn?: number): Promise<void> {
+  const maxAge = Math.min(MAX_AGE_S, expiresIn || MAX_AGE_S);
+  (await cookies()).set(COOKIE, seal({ login, token, exp: Date.now() + maxAge * 1000 }), {
+    httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge,
   });
 }
 

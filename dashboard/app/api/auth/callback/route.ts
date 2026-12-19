@@ -20,7 +20,8 @@ export async function GET(req: Request) {
       code: url.searchParams.get("code"), redirect_uri: `${origin}/api/auth/callback`,
     }),
   });
-  const token = ((await tokenRes.json()) as { access_token?: string }).access_token;
+  const { access_token: token, expires_in: expiresIn } =
+    (await tokenRes.json()) as { access_token?: string; expires_in?: number };
   if (!token) return fail("github");
 
   const userRes = await fetch("https://api.github.com/user", {
@@ -30,6 +31,6 @@ export async function GET(req: Request) {
   if (!login) return fail("github");
   if (!config.allowedUsers.includes(login.toLowerCase())) return fail("denied");
 
-  await setSession(login, token);
+  await setSession(login, token, expiresIn);
   return NextResponse.redirect(new URL("/", origin));
 }
