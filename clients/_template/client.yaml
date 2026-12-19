@@ -3,9 +3,12 @@
 name: ""                    # название компании
 domain: ""                  # https://example.uz
 cms: ""                     # wordpress | tilda | bitrix | custom | ...
+publishing: manual          # manual — правки вносит владелец; auto — агент сам, если есть доступ к коду сайта и проверкам
 region: "Tashkent, Uzbekistan"
 languages: [ru]             # ru | uz-Latn | uz-Cyrl | en
 report_language: ru
+
+local_customers: true       # true — клиенты приходят по городу/стране (карты, отзывы); false — экспорт или только онлайн
 
 services:                   # ключевые услуги / товары
   - ""

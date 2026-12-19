@@ -1,0 +1,48 @@
+# Каркасный чек-лист SEO: единый для всех новых клиентов. Меняется здесь, не в папке клиента.
+# Копию со статусами создаёт `checklist.py init` (clients/<client>/seo/checklist.json).
+#
+# who     — кто ведёт пункт: агент или owner (сделать может только владелец)
+# recheck — через сколько дней проверять заново после «ok» (0 — один раз)
+# auto    — правило автопроверки по крауллу (см. AUTO в checklist.py); нет поля — статус ставит агент
+# only    — пункт только для клиентов с этим признаком в client.yaml (local_customers: true)
+
+- section: На странице
+  items:
+    - {id: title, title: "Title: есть, уникальный, до 60 символов", who: onpage-optimizer, recheck: 7, auto: title}
+    - {id: description, title: "Description: есть, уникальный, до 160 символов", who: onpage-optimizer, recheck: 7, auto: description}
+    - {id: h1, title: "Один H1 на странице", who: onpage-optimizer, recheck: 7, auto: h1}
+    - {id: headings, title: "Логичная структура H2–H3 на key_urls", who: onpage-optimizer, recheck: 30}
+    - {id: keywords, title: "Главные запросы распределены по страницам и стоят в title, H1 и тексте", who: keyword-strategist, recheck: 30}
+    - {id: alt, title: "Alt у изображений", who: onpage-optimizer, recheck: 7, auto: alt}
+    - {id: internal-links, title: "Перелинковка: нет страниц без входящих ссылок", who: onpage-optimizer, recheck: 7, auto: internal_links}
+    - {id: urls, title: "Адреса страниц короткие и понятные (старые без редиректа не менять)", who: auditor, recheck: 0}
+    - {id: content, title: "Нет тонких страниц; под приоритетные кластеры есть страницы", who: content-writer, recheck: 30}
+
+- section: Техническое
+  items:
+    - {id: speed, title: "Скорость: LCP, CLS, INP в норме на мобильных", who: auditor, recheck: 7}
+    - {id: mobile, title: "Удобно с телефона", who: auditor, recheck: 30}
+    - {id: sitemap-robots, title: "sitemap.xml и robots.txt есть и верные", who: auditor, recheck: 7}
+    - {id: canonical, title: "Canonical на всех страницах", who: auditor, recheck: 7, auto: canonical}
+    - {id: schema, title: "Разметка Schema.org по типу бизнеса", who: onpage-optimizer, recheck: 30}
+    - {id: errors, title: "Нет страниц 4xx/5xx", who: auditor, recheck: 7, auto: errors}
+    - {id: indexing, title: "Ключевые страницы в индексе Google", who: auditor, recheck: 7}
+    - {id: https, title: "HTTPS на всех страницах, http перенаправляет", who: auditor, recheck: 30}
+
+- section: Вне сайта
+  items:
+    - {id: platforms, title: "Список каталогов и отраслевых сайтов под нишу и страну", who: local-offpage, recheck: 30}
+    - {id: backlinks, title: "Ссылки и упоминания: учёт и 2–3 новые площадки в месяц", who: local-offpage, recheck: 30}
+    - {id: pr, title: "Статья или публикация на отраслевом сайте: идея и черновик", who: local-offpage, recheck: 90}
+    - {id: nap, title: "Название, адрес, телефон и сайт одинаковы на всех площадках", who: local-offpage, recheck: 30, auto: nap}
+
+- section: Местный поиск
+  items:
+    - {id: gbp, title: "Google Business Profile: подтверждён и заполнен", who: local-offpage, recheck: 30, only: local_customers}
+    - {id: maps, title: "Карты и справочники страны (Узбекистан: 2GIS, Яндекс Карты)", who: local-offpage, recheck: 30, only: local_customers}
+    - {id: reviews, title: "Отзывы: текст просьбы клиентам, ответы на новые", who: local-offpage, recheck: 30, only: local_customers}
+
+- section: Доступы
+  items:
+    - {id: gsc, title: "Search Console подключена (gsc_site в client.yaml)", who: owner, recheck: 0, auto: gsc}
+    - {id: baseline, title: "Базовая точка записана (baseline.md)", who: auditor, recheck: 0}
