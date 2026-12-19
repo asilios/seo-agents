@@ -35,6 +35,7 @@ GitHub OAuth, только логины из `ALLOWED_GITHUB_USERS`. Права 
    (`npm run build`, `npm start`), Node ≥ 22. Settings → Networking → Generate Domain (`*.up.railway.app`).
 3. Переменные сервиса — из `.env.example`: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`,
    `ALLOWED_GITHUB_USERS=asilios,kemalshen`, `AUTH_SECRET` (`openssl rand -base64 48`).
+   На своём домене добавить `APP_URL=https://<домен>`; для адреса `*.up.railway.app` не нужно.
 4. Открыть адрес → «Войти через GitHub».
 
 ## Разработка

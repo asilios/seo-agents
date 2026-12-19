@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { config } from "@/lib/config";
+import { appOrigin, config } from "@/lib/config";
 import { setSession } from "@/lib/session";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const fail = (e: string) => NextResponse.redirect(new URL(`/login?error=${e}`, url.origin));
+  const origin = appOrigin(req.url);
+  const fail = (e: string) => NextResponse.redirect(new URL(`/login?error=${e}`, origin));
   const jar = await cookies();
   const state = jar.get("sa_oauth_state")?.value;
   jar.delete("sa_oauth_state");
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify({
       client_id: config.clientId, client_secret: config.clientSecret,
-      code: url.searchParams.get("code"), redirect_uri: `${url.origin}/api/auth/callback`,
+      code: url.searchParams.get("code"), redirect_uri: `${origin}/api/auth/callback`,
     }),
   });
   const token = ((await tokenRes.json()) as { access_token?: string }).access_token;
@@ -30,5 +31,5 @@ export async function GET(req: Request) {
   if (!config.allowedUsers.includes(login.toLowerCase())) return fail("denied");
 
   await setSession(login, token);
-  return NextResponse.redirect(new URL("/", url.origin));
+  return NextResponse.redirect(new URL("/", origin));
 }

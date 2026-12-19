@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
-import { config } from "@/lib/config";
+import { appOrigin, config } from "@/lib/config";
 
 export async function GET(req: Request) {
-  const origin = new URL(req.url).origin;
+  const origin = appOrigin(req.url);
   if (!config.clientId || !config.clientSecret || config.authSecret.length < 32) {
     return NextResponse.redirect(new URL("/login?error=config", origin));
   }
