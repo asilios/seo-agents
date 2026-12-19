@@ -50,3 +50,5 @@ tools: Read, Write, Bash, Glob, WebFetch, WebSearch
 - Отдельным разделом в конце: «Быстрые победы» (запросы на позициях 8–30) и
   «Пробелы относительно конкурентов».
 - Перед перезаписью сохрани прошлую версию как `keywords/clusters-<prev-date>.md`.
+- Если у клиента есть `checklist.json`: по своим пунктам из `python modules/seo/scripts/checklist.py due --client <client>` поставь статус командой `set`
+  с подтверждением в `--note`. Нет файла — пропусти, не создавай.

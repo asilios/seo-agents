@@ -21,6 +21,7 @@ docs/                  описание системы и задачи
 | keyword-strategist | семантика, кластеры, конкуренты | раз в месяц |
 | onpage-optimizer | правки title / description / H1 / alt / ссылок / schema | раз в неделю |
 | content-writer | новые страницы и статьи | раз в месяц |
+| local-offpage | каталоги, карты, ссылки, отзывы, сверка контактов (черновики) | раз в месяц |
 | reporter | отчёт клиенту | раз в месяц |
 
 Оркестратор — `CLAUDE.md` (+ `core/CLAUDE.md`, `modules/seo/CLAUDE.md`) и команды в `.claude/commands/`.
@@ -43,7 +44,7 @@ claude
 ## Команды в Claude Code
 | Команда | Что делает |
 |---|---|
-| `/new-client <name>` | создать папку клиента, затем (после заполнения client.yaml) аудит + ядро + базовая точка |
+| `/new-client <name>` | создать папку клиента, затем (после заполнения client.yaml) чек-лист + аудит + ядро + правки + площадки |
 | `/weekly <name\|all>` | аудит + on-page правки |
 | `/monthly <name\|all>` | семантика + контент + отчёт |
 | `/approve <name> [id ...]` | показать / одобрить правки |
@@ -51,7 +52,8 @@ claude
 ## Подключение клиента
 1. `/new-client acme` — создаст `clients/acme/` по шаблону `clients/_template/`.
 2. Заполнить `clients/acme/client.yaml`.
-3. Ещё раз `/new-client acme` — аудит, ядро, baseline.
+3. Ещё раз `/new-client acme` — создаст чек-лист из `modules/seo/checklist.yaml` и начнёт работу по нему.
+   Состояние — `clients/acme/seo/checklist.md`.
 
 ## Автозапуск по расписанию
 Claude Code в headless-режиме через cron на сервере:
